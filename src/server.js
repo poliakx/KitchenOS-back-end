@@ -5,6 +5,7 @@ import { pool } from "./db/pool.js";
 import { testDB } from "./db/testDB.js";
 import { initRedis } from "./infrastructure/redis/redis.client.js";
 import { setupGracefulShutdown } from "./infrastructure/gracefulShutdown.js";
+import { exitOnFatalError } from "./infrastructure/exitOnFatalError.js";
 
 try {
   await testDB();
@@ -16,5 +17,5 @@ try {
 
   setupGracefulShutdown({ pool, server, redis });
 } catch (err) {
-  logger.error("Failed to start application", { message: err?.message, stack: err?.stack });
+  exitOnFatalError("Failed to start application", err)
 }
