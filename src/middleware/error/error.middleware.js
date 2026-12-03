@@ -37,6 +37,19 @@ export const errorMiddleware = (err, req, res, next) => {
     body: sanitizeBody(req.body),
   };
 
+  if(err.type === "entity.parse.failed") {
+    logger.warn("Broken JSON data",{
+      status: 400,
+      ...requestContext
+    })
+
+    return res.status(400).json({
+      requestId,
+      status:"error",
+      message: "Malformed JSON in request body"
+     })
+    }
+
   if (err instanceof ValidationError) {
     const issues = Array.isArray(err.details?.issues)?err.details.issues:[]
    
@@ -103,6 +116,7 @@ export const errorMiddleware = (err, req, res, next) => {
   }
 
   const status = err.statusCode || err.status || 500;
+
 
   const errorContext = {
     ...requestContext,
