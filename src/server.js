@@ -11,11 +11,13 @@ try {
   await testDB();
   const redis = await initRedis();
 
-  const server = app.listen(env.APP_PORT, () => {
+  const server = app.listen(env.APP_PORT, (err) => {
+    if (err) return  exitOnFatalError("HTTP server failed to start", err)
     logger.info(`Server is running on port ${env.APP_PORT}`);
   });
-
+  
   setupGracefulShutdown({ pool, server, redis });
+
 } catch (err) {
   exitOnFatalError("Failed to start application", err)
 }
