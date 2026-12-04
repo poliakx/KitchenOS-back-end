@@ -1,7 +1,6 @@
 import { logger } from "../../config/logger.js";
 import { ValidationError } from "../../errors/classes/http/http.errors.js";
 
- //23503 = NO ACTION, 23001 = RESTRICT the same situation that why we checked both
 const CONSTRAINT_MESSAGES = {
   stock_movements_product_id_fkey:
     "This product can't be deleted because it's used in stock movements",
@@ -10,6 +9,26 @@ const CONSTRAINT_MESSAGES = {
   categories_organization_name_unique:
     "A category with this name already exists"
 };
+ // 23001 (ON DELETE RESTRICT) and 23503 (ON DELETE NO ACTION) mean the same thing here:
+// the row can't be deleted because other rows still reference it.
+const PG_ERRORS = {
+  "23001": {
+    status: 409,
+    message:  "This record can't be deleted because other records depend on it",
+    logMessage: "Delete blocked by foreign key constraint",
+    },
+  "23503": {
+    status: 409,
+    message:  "This record can't be deleted because other records depend on it",
+    logMessage: "Delete blocked by foreign key constraint",
+  },
+  "23505": {
+    status: 409,
+    message: "This record already exists",
+    logMessage: "Duplicate value blocked by unique constraint"
+  }
+    
+}
 
 const sanitizeBody = (body) => {
   if (!body || typeof body !== "object") return body;
@@ -80,43 +99,22 @@ export const errorMiddleware = (err, req, res, next) => {
     });
   }
 
+  const pgError = PG_ERRORS[err.code]
 
-  if (err.code === "23001" || err.code === "23503") {
-    const message =
-      CONSTRAINT_MESSAGES[err.constraint] ??
-      "This record can't be deleted because other records depend on it";
-
-    logger.warn("Delete blocked by foreign key constraint", {
+  if(pgError){
+    logger.warn(pgError.logMessage, {
       ...requestContext,
-      status: 409,
-      constraint: err.constraint,
-    });
-
-    return res.status(409).json({
-      status: "error",
-      message,
-      requestId,
-    });
-  }
-
-   if (err.code === "23505"){
-    const message = CONSTRAINT_MESSAGES[err.constraint] ?? "This record already exists"
-
-    logger.warn("Duplicate value blocked by unique constraint",{
-      ...requestContext,
-      status: 409,
+      status: pgError.status,
       constraint: err.constraint
-    })
-
-    return res.status(409).json({
+    });
+    return res.status(pgError.status).json({
       status: "error",
-      message,
-      requestId
+      requestId,
+      message: CONSTRAINT_MESSAGES[err.constraint] ?? pgError.message
     })
-  }
+  } 
 
   const status = err.statusCode || err.status || 500;
-
 
   const errorContext = {
     ...requestContext,
