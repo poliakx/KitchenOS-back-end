@@ -7,7 +7,7 @@ const CONSTRAINT_MESSAGES = {
   recipe_ingredients_product_id_fkey:
     "This product can't be deleted because it's used in a recipe",
   categories_organization_name_unique:
-    "A category with this name already exists"
+    "A category with this name already exists",
 };
  // 23001 (ON DELETE RESTRICT) and 23503 (ON DELETE NO ACTION) mean the same thing here:
 // the row can't be deleted because other rows still reference it.
@@ -93,7 +93,7 @@ export const errorMiddleware = (err, req, res, next) => {
 
     return res.status(400).json({
       status: "error",
-      message: "Validation error",
+      message: err.message,
       requestId,
       errors: clientError
     });
