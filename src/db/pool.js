@@ -1,10 +1,10 @@
 import  pg  from "pg"
-import { Pool } from "pg";
-import {env} from "../config/env.js"
+import { env } from "../config/env.js"
+import { logger } from "../config/logger.js";
 
 pg.types.setTypeParser(pg.types.builtins.NUMERIC, (val) => Number(val))
 
-export const pool = new Pool(
+export const pool = new pg.Pool(
   env.DATABASE_URL
   ? {connectionString: env.DATABASE_URL}
   : {
@@ -15,4 +15,12 @@ export const pool = new Pool(
   database: env.DB_NAME,
 });
 
+pool.on("error", (err) => {
+  const errDetails ={
+    code: err.code,
+    errorMessage: err.message,
+    stack: err.stack
+  }
+  logger.error("Pool connection error", errDetails)
+})
 

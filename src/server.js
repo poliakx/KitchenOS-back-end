@@ -5,16 +5,19 @@ import { pool } from "./db/pool.js";
 import { testDB } from "./db/testDB.js";
 import { initRedis } from "./infrastructure/redis/redis.client.js";
 import { setupGracefulShutdown } from "./infrastructure/gracefulShutdown.js";
+import { exitOnFatalError } from "./infrastructure/exitOnFatalError.js";
 
 try {
   await testDB();
   const redis = await initRedis();
 
-  const server = app.listen(env.APP_PORT, () => {
+  const server = app.listen(env.APP_PORT, (err) => {
+    if (err) return  exitOnFatalError("HTTP server failed to start", err)
     logger.info(`Server is running on port ${env.APP_PORT}`);
   });
-
+  
   setupGracefulShutdown({ pool, server, redis });
+
 } catch (err) {
-  logger.error("Failed to start application", { message: err?.message, stack: err?.stack });
+  exitOnFatalError("Failed to start application", err)
 }

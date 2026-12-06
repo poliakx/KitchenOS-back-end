@@ -167,6 +167,7 @@ describe("products API (integration)", () => {
 
       expect(res.statusCode).toBe(400);
       expect(res.headers["content-type"]).toMatch(/json/);
+      expect(res.body.message).toBe("No fields provided for update")
   })
 
   it("PUT/api/products/:id -- update quantity with null input", async () => {
