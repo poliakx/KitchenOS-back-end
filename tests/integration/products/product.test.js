@@ -306,6 +306,8 @@ describe("products API (integration)", () => {
       .send({name: "test product"})
 
     expect(res.statusCode).toBe(400)
+    const priceError = res.body.errors.find((e) => e.field === "price")
+    expect(priceError.message).toBe("Price is required")
   });
 
   it("POST/api/products - negative price -> 400", async () => {

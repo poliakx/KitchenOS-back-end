@@ -194,6 +194,8 @@ describe("recipes API (integration) ", () => {
       .send(recipeData)
 
     expect(res.statusCode).toBe(400)
+    const ingredientsError = res.body.errors.find((e) => e.field === "ingredients")
+    expect(ingredientsError.message).toBe("Ingredients are required")
   })
 
   it("POST/api/recipe - used the same product twice --> 400", async() =>{

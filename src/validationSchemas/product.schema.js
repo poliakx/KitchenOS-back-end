@@ -5,26 +5,21 @@ import { unitEnum } from "../shared/units/unit.schema.js";
 export const createProductSchema = z.object({
   name: z
     .string({
-      required_error: "Product name is required",
-      invalid_type_error: "Product name must be a string",
+      error: (issue) => issue.input == null ? "Product name is required" : "Product name must be a string",
     })
     .min(1, "Product name cannot be empty")
     .max(255, "Product name is too long"),
   price: z.number({
-      required_error: "Price is required",
-      invalid_type_error: "Price must be a number",
+      error: (issue) => issue.input == null ? "Price is required" : "Price must be a number",
     })
     .positive("Price must be greater than 0"),
   quantity: z.number({
-      required_error: "Quantity is required",
-      invalid_type_error: "Quantity must be a number",
+      error: (issue) => issue.input == null ? "Quantity is required" : "Quantity must be a number",
     })
     .nonnegative("Quantity cannot be negative"),
   unit: unitEnum.default("g"),
   categoryId: z
-    .string({
-      invalid_type_error: "Category ID must be a string",
-    })
+    .string({ error: "Category ID must be a string" })
     .uuid("Category ID must be a valid UUID")
     .nullish(),
   avgWeightGrams: z.number()
@@ -38,35 +33,26 @@ export const createProductSchema = z.object({
 
 export const validateIdSchema = (name = "id") => z.object({
   [name]: z.string({
-    required_error: "ID is required",
-    invalid_type_error: "ID must be a string",
+    error: (issue) => issue.input == null ? "ID is required" : "ID must be a string",
   }).uuid("Invalid ID format"),
 });
 
 export const updateProductSchema = z.object({
   name: z
-    .string({
-      invalid_type_error: "Product name must be a string",
-    })
+    .string({ error: "Product name must be a string" })
     .min(1, "Product name cannot be empty")
     .optional(),
   price: z
-    .number({
-      invalid_type_error: "Price must be a number",
-    })
+    .number({ error: "Price must be a number" })
     .positive("Price must be greater than 0")
     .optional(),
   quantity: z
-    .number({
-      invalid_type_error: "Quantity must be a number",
-    })
+    .number({ error: "Quantity must be a number" })
     .nonnegative("Quantity cannot be negative")
     .optional(),
   unit: unitEnum.optional(),
   categoryId: z
-    .string({
-      invalid_type_error: "Category ID must be a string",
-    })
+    .string({ error: "Category ID must be a string" })
     .uuid("Category ID must be a valid UUID")
     .nullish(),
   avgWeightGrams: z

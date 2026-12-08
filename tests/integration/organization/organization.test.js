@@ -36,9 +36,10 @@ describe("Organization flow tests", () => {
     const res = await api
       .patch("/api/organizations/me")
       .set("Authorization", `Bearer ${token}`)
-      .send({ name: "" })
+      .send({ name: null })
 
     expect(res.statusCode).toBe(400)
+    expect(res.body.errors[0].message).toBe("Organization name is required")
   });
 });
 

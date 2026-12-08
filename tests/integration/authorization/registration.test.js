@@ -18,5 +18,21 @@ describe("Register flow", () => {
     expect(res.body.data.organizationId).toBeDefined();
     expect(res.body.data.role).toBe("admin");
   });
-});
+
+  it("POST/api/auth/register, Should throw a required name error", async () => {
+    const payload = {
+      name: null,
+      email: `test.${Date.now()}@example.com`,
+      password: "Password1",
+      organizationName: "Test Organization",
+    };
+
+    const res = await api.post("/api/auth/register").send(payload);
+
+    expect(res.statusCode).toBe(400)
+    expect(res.body.errors[0].message).toBe("Name is required")
+    
+    })
+
+  });
 
