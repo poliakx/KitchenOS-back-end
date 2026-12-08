@@ -31,6 +31,22 @@ describe("categories API (integration)", () => {
       expect(res.body.message).toMatch(/category/i)
   });
 
+  it("POST/api/categories -- should throw required name error -> 400", async () => {
+     const admin = await createAdmin();
+
+     const payload = {
+        name: null
+     }
+
+     const res = await api
+     .post("/api/categories")
+     .set("Authorization", `Bearer ${admin}`)
+     .send(payload)
+
+     expect(res.statusCode).toBe(400)
+     expect(res.body.errors[0].message).toBe("Category name is required")
+  })
+
   it("GEt/api/categories — admin take list of categories → 200", async () => {
      const admin = await createAdmin();
 

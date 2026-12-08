@@ -3,8 +3,7 @@ import { z } from "zod";
 export const createCategorySchema = z.object({
   name: z
     .string({
-      required_error: "Category name is required",
-      invalid_type_error: "Category name must be a string",
+      error: (issue) => issue.input == null ? "Category name is required" : "Category name must be a string",
     })
     .min(1, "Category name cannot be empty")
     .max(100, "Category name is too long"),
@@ -13,7 +12,7 @@ export const createCategorySchema = z.object({
 export const updateCategorySchema = z.object({
   name: z
     .string({
-      invalid_type_error: "Category name must be a string",
+     error: "Category name must be a string"
     })
     .min(1, "Category name cannot be empty")
     .max(100, "Category name is too long")

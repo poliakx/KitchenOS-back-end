@@ -79,4 +79,17 @@ describe("Stock movements flow test", () => {
 
     expect(res.statusCode).toBe(400)
   });
+
+  it("POST/api/stock/movements - missing type -> 400 with custom message", async () => {
+    const admin = await createAdmin();
+
+    const res = await api
+      .post("/api/stock/movements")
+      .set("Authorization", `Bearer ${admin}`)
+      .send({ quantity: 10, productId: "11111111-1111-4111-8111-111111111111" })
+
+    expect(res.statusCode).toBe(400)
+    const typeError = res.body.errors.find((e) => e.field === "type")
+    expect(typeError.message).toBe("Movement type is required")
+  });
 });
