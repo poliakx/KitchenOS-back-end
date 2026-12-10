@@ -60,7 +60,8 @@
     "migrate:test:docker": "node-pg-migrate up -m ./migrations",
     "db:reset:test:docker": "node src/scripts/resetTestDB.script.js",
     "migrate:up:dev": "dotenv -e .env.dev -- node-pg-migrate up -m ./migrations",
-    "db:psql": "docker compose -f docker-compose.yml -f docker-compose.dev.yml exec db psql -U postgres -d inventory_app"
+    "db:psql": "docker compose -f docker-compose.yml -f docker-compose.dev.yml exec db psql -U postgres -d inventory_app",
+    "db:psql:dev": "psql -U postgres -d inventory_app"
   },
   "type": "module",
   "version": "1.0.0"
