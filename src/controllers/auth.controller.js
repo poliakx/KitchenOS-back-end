@@ -1,4 +1,5 @@
 import { env } from "../config/env.js";
+import { logger } from "../config/logger.js";
 import { TokenMissingError } from "../errors/classes/authorization/auth.errors.js";
 import { asyncHandler } from "../middleware/api/async-handler.middleware.js";
 import { authService } from "../services/auth.service.js";
@@ -29,6 +30,7 @@ export const authController = {
   }),
 
   login: asyncHandler(async (req, res) => {
+    logger.info("Client IP check", { ip: req.ip, xff: req.headers["x-forwarded-for"] })
     const { email, password } = req.body;
 
     const { accessToken, refreshToken } = await authService.login({ email, password });
