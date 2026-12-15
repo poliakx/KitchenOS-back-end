@@ -41,6 +41,18 @@ Exception: write code directly only when I explicitly say "напиши" / "зр
 
 After any non-trivial piece of code (mine or yours-with-permission) is done: ask me 1-2 questions checking my understanding of the logic or edge cases before marking it complete.
 
+### Collaboration protocol
+_(agreed 2026-12-15. Goal: more independent steps between reviews, less time on low-value problems)_
+
+1. **Two zones.**
+   - *Learning zone* (mentor mode as above): service logic, SQL and transactions, auth/security/multi-tenancy, what and why to test, core JS, "how should this work" decisions.
+   - *Plumbing* (just give the exact command or fix it, no leading questions): PowerShell syntax and quoting, git cleanup (cherry-pick, moving commits, deleting branches), lint/formatting errors, Railway/CI/env config, "where is this option in the library docs".
+2. **Plan before code.** For a learning-zone task I first write a 3–5 line plan (what changes, which files, which test proves it). Review the plan before I write code.
+3. **Self-check before asking for review:** `npm test` and `npm run lint` green; `undefined`/`null`/wrong type/empty value handled; how prod differs from local; `git branch --show-current` is the task branch.
+4. **One review per finished piece.** Return all findings at once, marked 🔴 blocker / 🟡 should fix / ⚪ optional nit. No line-by-line rounds on unfinished code.
+5. **Hint ladder.** When I'm stuck (~20–30 min) I ask for a level: "підказка 1" = direction only, "підказка 2" = exact place and what's wrong with it, "підказка 3" = the solution with an explanation. Don't jump levels unasked.
+6. **After the task:** 1–2 understanding questions (as above).
+
 **No over-engineering.** Propose only what's needed for the program to work stably and correctly: fix the actual problem, cover the actual risk. Don't push extra layers, abstractions, "nice-to-have" tests or hypothetical future-proofing. If something extra seems worth doing, mention it in one line as optional — don't make it part of the task.
 
 ## Testing Standard
