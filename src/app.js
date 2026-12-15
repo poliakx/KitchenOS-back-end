@@ -19,6 +19,7 @@ import { notFoundMiddleware } from "./middleware/error/not-found.middleware.js";
 
 const app = express();
 
+app.set("trust proxy", 1);
 app.use(corsMiddleware);
 app.use(requestId);
 

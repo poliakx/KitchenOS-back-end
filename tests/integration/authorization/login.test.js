@@ -30,4 +30,26 @@ describe("Auth /api/auth/login", () => {
 
     expect(res.statusCode).toBe(401);
   });
+
+   it("Should return 429 after 10 wrong requests", async () => {
+
+    await api.post("/api/auth/register").send(newUser);
+
+    for(let i = 0; i < 10; i ++){
+      const res = await api.post("/api/auth/login").send({
+      email: newUser.email,
+      password: "WrongPassword123",
+    });
+
+    expect(res.statusCode).toBe(401);
+    }
+
+
+    const res1 = await api.post("/api/auth/login").send({
+      email: newUser.email,
+      password: newUser.password,
+    });
+    expect(res1.statusCode).toBe(429);
+    expect(res1.body.message).toBe("Too many login attempts, please try again later")
+  });
 });
