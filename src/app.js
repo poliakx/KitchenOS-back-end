@@ -19,7 +19,11 @@ import { notFoundMiddleware } from "./middleware/error/not-found.middleware.js";
 
 const app = express();
 
-app.set("trust proxy", 1);
+// Railway puts 2 proxies in front of the app (verified 2026-12-15 by logging
+// X-Forwarded-For). With 2, req.ip is the real client IP; Railway overwrites
+// a client-supplied X-Forwarded-For, so it can't be spoofed.
+// Re-check before changing (e.g. if Cloudflare is added).
+app.set("trust proxy", 2);
 app.use(corsMiddleware);
 app.use(requestId);
 
