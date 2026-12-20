@@ -14,9 +14,9 @@ export const organizationRepository = {
     return rows[0] ?? null;
   },
 
-  async update(id, name, db = null) {
+  async update(id, name, currency, db = null) {
     const executor = getExecutor(db);
-    const { rows } = await executor.query(qUpdateOrganization, [name, id]);
+    const { rows } = await executor.query(qUpdateOrganization, [id, name, currency ]);
     return rows[0] ?? null;
   }
 }

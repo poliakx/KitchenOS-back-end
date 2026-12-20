@@ -7,5 +7,10 @@ export const updateOrganizationSchema = z.object({
     })
     .trim()
     .min(1, "Organization name cannot be empty")
-    .max(100, "Organization name is too long"),
+    .max(100, "Organization name is too long")
+    .optional(),
+
+  currency: z.enum(["PLN", "USD", "EUR"], {
+    error: (issue) => issue.input == null ? "Currency  cannot be null" : "Currency must be one of: PLN, USD, EUR"}
+  ).optional()
 });
