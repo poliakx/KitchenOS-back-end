@@ -29,7 +29,7 @@ export const registerSchema = z.object({
      error: (issue) => issue.input == null ? "Organization name is required" : "Organization name must be a string"
     })
     .trim()
-    .min(2, "Organization name must be at least 2 characters"),
+    .min(2, "Organization name must be at least 2 characters")
 });
 
 export const loginSchema = z.object({

@@ -21,7 +21,7 @@ import { v4 as uuidv4 } from "uuid";
 import { logger } from "../config/logger.js";
 
 export const authService = {
-  register: async ({ name, email, password, organizationName }) => {
+  register: async ({ name, email, password, organizationName}) => {
     return transactionFunc(async (db) => {
       const existingUser = await userRepository.findByEmail(email, db);
 
@@ -42,7 +42,7 @@ export const authService = {
           email,
           passwordHash,
           role: "admin",
-          organization_id: organization.id,
+          organization_id: organization.id
         },
         db
       );

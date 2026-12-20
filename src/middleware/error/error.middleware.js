@@ -65,7 +65,7 @@ export const errorMiddleware = (err, req, res, next) => {
     return res.status(400).json({
       requestId,
       status:"error",
-      message: "Malformed JSON in request body"
+      message: "Malformed JSON in request body",
      })
     }
 

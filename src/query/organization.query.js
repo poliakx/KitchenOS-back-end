@@ -3,6 +3,7 @@ export const ORGANIZATIONS_TABLE = "organizations";
 export const ORGANIZATIONS_COLUMNS = `
   id,
   name,
+  currency,
   created_at AS "createdAt",
   updated_at AS "updatedAt"
 `;
@@ -21,7 +22,10 @@ WHERE id = $1
 
 export const qUpdateOrganization = `
 UPDATE ${ORGANIZATIONS_TABLE}
-SET name = $1, updated_at = NOW()
-WHERE id = $2
+SET 
+name = COALESCE($2, name), 
+currency = COALESCE($3, currency),
+updated_at = NOW()
+WHERE id = $1
 RETURNING ${ORGANIZATIONS_COLUMNS}
 `;
