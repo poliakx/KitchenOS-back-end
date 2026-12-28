@@ -9,7 +9,6 @@ describe("recipes API (integration) ", () => {
 
     const product = await createProduct(token)
     const productId = product.body.data.id
-
     const recipe = {
       name: "test name",
       ingredients: [
@@ -28,6 +27,61 @@ describe("recipes API (integration) ", () => {
       expect(res.statusCode).toBe(201)
       expect(res.body.data.id).toBeDefined()
       expect(res.body.data.foodCost).toBeDefined()
+  })
+
+   it("POST api/recipes/ yieldUnit should be defined as kg --> 201", async () => {
+    const token = await createAdmin()
+
+    const product = await createProduct(token)
+    const productId = product.body.data.id
+
+    const recipe = {
+      name: "test name",
+      ingredients: [
+        { 
+        productId,
+        quantity: 2
+      }],
+      yieldWeight: 2,
+      portionWeight: 0.25,
+      salePrice: 10
+    }
+
+    const res = await api
+      .post("/api/recipes")
+      .set("Authorization", `Bearer ${token}`)
+      .send(recipe)
+
+      expect(res.statusCode).toBe(201)
+      expect(res.body.data.yieldUnit).toBe("kg")
+      expect(res.body.data.foodCost).toBeCloseTo(2)
+  })
+
+  it("POST api/recipes/ yieldUnit throw an error with 'g' --> 400", async () => {
+    const token = await createAdmin()
+
+    const product = await createProduct(token)
+    const productId = product.body.data.id
+
+    const recipe = {
+      name: "test name",
+      ingredients: [
+        { 
+        productId,
+        quantity: 0.5
+      }],
+      yieldUnit: "g",
+      yieldWeight: 1,
+      portionWeight: 0.25,
+      salePrice: 10
+    }
+
+    const res = await api
+      .post("/api/recipes")
+      .set("Authorization", `Bearer ${token}`)
+      .send(recipe)
+
+      expect(res.statusCode).toBe(400)
   })
 
   it("GET/api/recipes/id - get recipe by id --> 200", async() => {

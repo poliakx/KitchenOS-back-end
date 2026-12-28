@@ -39,7 +39,7 @@ export const recipesRepository = {
       name,
       instructions ?? null,
       yieldWeight ?? null,
-      yieldUnit ?? "g",
+      yieldUnit ?? "kg",
       salePrice ?? null,
       portionWeight ?? null,
       photoUrl ?? null,
