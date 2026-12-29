@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { unitEnum } from "../shared/units/unit.schema.js";
 
 const lookingForDublikats = (val) => {
     const ids = val.map((ingredients) => ingredients.productId)
@@ -19,6 +18,10 @@ const ingredientSchema = z.object({
     .positive("Ingredient quantity must be greater than 0"),
 });
 
+const unitEnum = z.enum(["kg", "l", "pcs"], {
+   error: (issue) => issue.input === undefined ? "Unit is required" : `Unit must be one of the ${issue.values.join(", ")}`
+})
+
 export const createRecipeSchema = z.object({
   name: z
     .string({
@@ -33,7 +36,7 @@ export const createRecipeSchema = z.object({
     .number({ error: "Yield weight must be a number" })
     .positive("Yield weight must be greater than 0")
     .optional(),
-  yieldUnit: unitEnum.optional().default("g"),
+  yieldUnit: unitEnum.optional(),
   salePrice: z.coerce
     .number({ error: "Sale price must be a number" })
     .positive("Sale price must be greater than 0")

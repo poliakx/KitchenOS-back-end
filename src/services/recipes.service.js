@@ -15,9 +15,9 @@ const computeFoodCost = (ingredients) => {
 const withFoodCost = (recipe, ingredients) => {
   const foodCost = computeFoodCost(ingredients);
 
-  const costPerGram = recipe.yieldWeight ? foodCost / Number(recipe.yieldWeight) : null;
-  const portionCost = costPerGram && recipe.portionWeight
-    ? costPerGram * Number(recipe.portionWeight)
+  const costPerKg = recipe.yieldWeight ? foodCost / Number(recipe.yieldWeight) : null;
+  const portionCost = costPerKg && recipe.portionWeight
+    ? costPerKg * Number(recipe.portionWeight)
     : null;
 
   const foodCostPercentage = recipe.salePrice && portionCost !== null
