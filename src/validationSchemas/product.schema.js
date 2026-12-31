@@ -17,7 +17,7 @@ export const createProductSchema = z.object({
       error: (issue) => issue.input == null ? "Quantity is required" : "Quantity must be a number",
     })
     .nonnegative("Quantity cannot be negative"),
-  unit: unitEnum.default("g"),
+  unit: unitEnum.default("kg"),
   categoryId: z
     .string({ error: "Category ID must be a string" })
     .uuid("Category ID must be a valid UUID")
