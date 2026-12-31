@@ -1,4 +1,4 @@
-/* eslint-env jest */
+
 import { api } from "../../setup/testClient.js";
 import { createAdmin, createStaff } from "../../helpers/auth.helper.js";
 import { newProduct } from "../../fixtures/product.fixture.js";
@@ -55,6 +55,25 @@ describe("products API (integration)", () => {
     expect(res.body.data.name).toBe(newProduct.name);
     expect(Number(res.body.data.price)).toBe(newProduct.price);
     expect(Number(res.body.data.quantity)).toBe(newProduct.quantity);
+    expect(res.body.data.unit).toBe("kg")
+  });
+
+  it("POST /api/products — create product with g unit → 400", async () => {
+     const token = await createAdmin();
+
+    const res = await api
+      .post("/api/products")
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        name: "Test Product",
+        price: 10.99,
+        quantity: 5,
+        avgWeightGrams: 3,
+        unit: "g"
+      });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.errors[0].field).toBe("unit")
   });
 
   it("GET /api/products — returns paginated list → 200", async () => {
